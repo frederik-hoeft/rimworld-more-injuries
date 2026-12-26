@@ -7,7 +7,6 @@ using MoreInjuries.HealthConditions.HeavyBleeding.Bandages;
 using MoreInjuries.HealthConditions.HeavyBleeding.HemostaticAgents;
 using MoreInjuries.HealthConditions.HeavyBleeding.Tourniquets;
 using MoreInjuries.HealthConditions.HeavyBleeding.Transfusions;
-using MoreInjuries.Roslyn.Future.Extensions;
 using MoreInjuries.Things;
 using RimWorld;
 using System.Collections.Generic;

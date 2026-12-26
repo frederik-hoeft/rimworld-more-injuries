@@ -71,7 +71,7 @@ public class MoreInjuryComp : ThingComp
             // box everything to a list of strong references for serialization
             jobParameters =
             [
-                .. _weakJobParameters.Transform(static (Std::WeakReference<IExposable> wr, out IExposable target) => wr.TryGetTarget(out target))
+                .. _weakJobParameters.Transform(static (Std::WeakReference<IExposable> wr, out IExposable target) => wr.TryGetTarget(out target!))
             ];
         }
         Scribe_Collections.Look(ref jobParameters, "jobParameters", LookMode.Deep);

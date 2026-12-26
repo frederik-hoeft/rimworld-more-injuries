@@ -5,7 +5,7 @@ shopt -s nullglob
 # IMPORTANT: change to Release for stable deployments
 configuration="Release"
 project_name="MoreInjuries"
-game_version="1.6"
+game_version="1.7"
 
 # conditional compilation flags (mapped to: -p:<flag>=enable)
 mod_feature_flags=( "ModBadHygiene" )

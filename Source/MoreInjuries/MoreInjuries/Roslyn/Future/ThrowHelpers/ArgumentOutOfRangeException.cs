@@ -1,5 +1,4 @@
-﻿using MoreInjuries.Roslyn.Future.Extensions;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace MoreInjuries.Roslyn.Future.ThrowHelpers;

@@ -16,7 +16,7 @@ public sealed class HediffCompHandler_SecondaryCondition_Tick_SingleExecutionPer
         }
         // check if we already executed this handler for this pawn in this tick interval
         int ticks = Find.TickManager.TicksGame;
-        if (_perHediffDefSingletonCache.TryGetValue(comp.Pawn, out TimedDataEntry<bool> entry))
+        if (_perHediffDefSingletonCache.TryGetValue(comp.Pawn, out TimedDataEntry<bool>? entry))
         {
             if (entry.TimeStamp + TickInterval > ticks)
             {
@@ -31,9 +31,6 @@ public sealed class HediffCompHandler_SecondaryCondition_Tick_SingleExecutionPer
             // first time we execute this handler for this pawn, so we add it to the cache
             entry = new TimedDataEntry<bool>();
             entry.Initialize(true, ticks);
-            // AddOrUpdate comes from the RimWorld References assembly and usually only exists in .NET Core 2.0 and later.
-            // they probably backported it to .NET Framework/mono for RimWorld
-            // the more you know :)
             _perHediffDefSingletonCache.AddOrUpdate(comp.Pawn, entry);
             Logger.LogDebug($"Initialized new entry for {comp.Pawn} in {nameof(HediffCompHandler_SecondaryCondition_Tick_SingleExecutionPerInterval)} for {comp.parent.def.defName}");
         }

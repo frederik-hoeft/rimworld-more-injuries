@@ -149,11 +149,11 @@ internal sealed class HearingLossWorker(MoreInjuryComp parent, IReadOnlyList<Bod
         }
         // lazily traverse the type hierarchy of the verb
         HashSet<string> supportedVerbBaseClasses = SupportedVerbBaseClasses;
-        for (Type currentType = verbType; currentType != null; currentType = currentType.BaseType)
+        for (Type? currentType = verbType; currentType != null; currentType = currentType.BaseType)
         {
-            if (supportedVerbBaseClasses.Contains(currentType.FullName))
+            if (currentType.FullName is { } typeName && supportedVerbBaseClasses.Contains(typeName))
             {
-                Logger.LogDebug($"Verb {verb.verbProps?.label} ({verbType}) is loud. Base class: {currentType.FullName}. Value written to cache.");
+                Logger.LogDebug($"Verb {verb.verbProps?.label} ({verbType}) is loud. Base class: {typeName}. Value written to cache.");
                 s_loudVerbTypeCache[verbType] = true;
                 return true;
             }

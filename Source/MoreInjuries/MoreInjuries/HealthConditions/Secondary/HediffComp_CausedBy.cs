@@ -99,7 +99,7 @@ public sealed class HediffComp_CausedBy : HediffComp
 
     private static bool TryGetCauseLabelBase(string causeLabel, [NotNullWhen(true)] out string? causeLabelBase)
     {
-        if (causeLabel.LastIndexOf(" (") is int index && index != 0 && causeLabel[^1] == ')')
+        if (causeLabel.LastIndexOf(" (", StringComparison.Ordinal) is int index && index > 0 && causeLabel[^1] == ')')
         {
             causeLabelBase = causeLabel[..index];
             return true;
