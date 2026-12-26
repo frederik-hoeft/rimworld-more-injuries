@@ -173,6 +173,24 @@ public class MoreInjuryComp : ThingComp
         base.PostPreApplyDamage(ref dinfo, out absorbed);
     }
 
+    // damage can be nested (e.g., heavy blunt hits to the head apply additional stun damage from within the original TakeDamage call),
+    // so the state of the outer call must be preserved while the inner one is being processed
+    internal DamageCallbackState BeginDamage()
+    {
+        DamageCallbackState outer = new(CallbackActive, _damageInfo);
+        CallbackActive = false;
+        _damageInfo = default;
+        return outer;
+    }
+
+    internal void EndDamage(DamageCallbackState outer)
+    {
+        CallbackActive = outer.IsActive;
+        _damageInfo = outer.DamageInfo;
+    }
+
+    internal readonly record struct DamageCallbackState(bool IsActive, DamageInfo DamageInfo);
+
     public void PostDamageFull(DamageWorker.DamageResult damage)
     {
         DebugAssert.IsTrue(CallbackActive, "CallbackActive is false in PostDamageFull");
