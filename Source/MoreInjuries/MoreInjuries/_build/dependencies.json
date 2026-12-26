@@ -3,7 +3,7 @@
   "dependencies": [
     {
       "name": "BadHygiene.dll",
-      "path": "{workshop_root}/836308268/1.6/Assemblies/{name}"
+      "path": "{workshop_root}/836308268/1.7/Assemblies/{name}"
     }
   ]
 }

@@ -1,9 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>net472</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
-        <Version>1.6.0.3</Version>
+        <Version>1.7.0.0</Version>
         <Platforms>AnyCPU</Platforms>
         <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
         <Configurations>Debug;Release;Test;Debug-FullFeatureSet</Configurations>
@@ -14,8 +14,8 @@
     </PropertyGroup>
         
     <ItemGroup>
-        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4633" />
-        <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+        <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
+        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" />
     </ItemGroup>
     
     <ItemGroup>

@@ -6,7 +6,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 # IMPORTANT: change to Release for stable deployments
 $configuration = 'Release'
 $projectName   = 'MoreInjuries'
-$gameVersion   = '1.6'
+$gameVersion   = '1.7'
 
 # conditional compilation flags (mapped to: -p:<flag>=enable)
 $modFeatureFlags = @('ModBadHygiene')

@@ -23,7 +23,8 @@ public class MoreInjuriesMod : Mod
     {
         Settings = GetSettings<MoreInjuriesSettings>();
         Harmony harmony = new("Th3Fr3d.MoreInjuries");
-        harmony.PatchAll();
+        // pass the assembly explicitly: automatic detection walks the stack, which is unreliable under the .NET JIT
+        harmony.PatchAll(typeof(MoreInjuriesMod).Assembly);
     }
 
     private Vector2 _scrollPosition;
